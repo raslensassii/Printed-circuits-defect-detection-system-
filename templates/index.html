@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>PCB Defect Inspector</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>PCB Defect Inspector</h1>
+    <p>Upload a PCB image to detect manufacturing defects using AI.</p>
+    <nav class="icons">
+      <a href="dashboard.html" class="dashboard-icon-link">
+        <img src="images/data-analysis.png" alt="Dashboard" class="dashboard-icon">
+      </a>
+      <a href="history.html" class="history-icon-link">
+        <img src="images/history.png" alt="History" class="history-icon">
+      </a>
+      <a class="user-icon-link">
+        <img src="images/user.png" alt="user" class="user-icon">
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="upload-container">
+      <div id="upload-area" class="upload-area">
+        <input type="file" id="imageInput" accept="image/*" hidden>
+        <div class="upload-content">
+          <img src="https://img.icons8.com/ios/100/eeeeee/upload-to-cloud--v1.png" alt="Upload Icon" class="upload-icon">
+          <p><strong>Drag & drop an image here</strong></p>
+          <p>or</p>
+          <button type="button" id="browse-btn" class="browse-btn">Browse Files</button>
+        </div>
+      </div>
+
+      <div id="image-preview-container" class="image-preview-container hidden">
+        <img id="image-preview" src="#" alt="Image Preview">
+        <button id="remove-image-btn" class="remove-image-btn" title="Remove image">&times;</button>
+      </div>
+    </div>
+
+    <div id="loader" class="loader-container hidden">
+      <div class="loader"></div>
+      <p>Analyzing image, please wait...</p>
+    </div>
+
+    <div id="results-section" class="results-section hidden">
+      <h2>Analysis Results</h2>
+      <div class="results-content">
+        <div class="result-image-wrapper">
+          <h3>Processed Image</h3>
+          <img id="result-image" src="" alt="Processed PCB Image with Detections">
+        </div>
+        <div class="result-details-wrapper">
+          <h3>Defects Found: <span id="defect-count">0</span></h3>
+          <ul id="defect-list"></ul>
+
+          <!-- Feedback button -->
+          <button id="feedback-btn" class="feedback-btn hidden">Donner feedback</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error message -->
+    <div id="error-message" class="error-message hidden"></div>
+  </main>
+
+  <!-- Feedback Modal -->
+  <div id="feedback-modal" class="modal hidden" role="dialog" aria-hidden="true">
+    <div class="modal-content">
+      <span id="close-modal" class="close" aria-label="Close">&times;</span>
+      <h3>Votre feedback</h3>
+      <textarea id="feedback-text" rows="5" placeholder="Écrivez votre commentaire ici..."></textarea>
+      <button id="submit-feedback" class="submit-feedback-btn">Envoyer</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>AI Defect Detection System &copy; 2025</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+/* style.css */
+
+:root {
+    --primary-bg: #1a1a2e;
+    --secondary-bg: #16213e;
+    --card-bg: #0f3460;
+    --text-primary: #e94560;
+    --text-secondary: #e0e0e0;
+    --accent-color: #53a8b6;
+    --error-color: #ff4757;
+    --border-radius: 12px;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-secondary);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    position: relative; /* This is the key */
+    width: 100%; /* Ensure it spans the full width of its container */
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: var(--text-primary);
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+main {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.upload-container {
+    width: 100%;
+    background-color: var(--secondary-bg);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.upload-area {
+    border: 3px dashed var(--accent-color);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.upload-area.drag-over {
+    background-color: var(--card-bg);
+    border-color: var(--text-primary);
+}
+
+.upload-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+}
+
+.browse-btn {
+    background-color: var(--text-primary);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.browse-btn:hover {
+    background-color: #d43d51;
+}
+
+.image-preview-container {
+    position: relative;
+    margin-top: 1rem;
+}
+
+
+#image-preview {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: var(--border-radius);
+    border: 2px solid var(--accent-color);
+}
+
+.remove-image-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 30px;
+    text-align: center;
+}
+
+.dashboard-icon-link {
+    position: absolute;
+    top: 50%; /* Center vertically */
+    right: 20px; /* Distance from the right edge */
+    transform: translateY(-50%); /* Adjust for exact vertical centering */
+}
+
+.dashboard-icon {
+    width: 53px;  /* Adjust size as needed */
+    height: 53px;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.dashboard-icon:hover {
+    opacity: 1;
+}
+
+.history-icon-link {
+    position: absolute;
+    top: 50%; /* Center vertically */
+    right: 105px; /* Distance from the right edge */
+    transform: translateY(-50%); /* Adjust for exact vertical centering */
+    top:57px
+}
+
+.history-icon {
+    width: 40px;  /* Adjust size as needed */
+    height: 40px;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.history-icon:hover {
+    opacity: 1;
+}
+
+.user-icon-link {
+    position: absolute;
+    top: 50%; /* Center vertically */
+    left: 20px; /* Distance from the left edge */
+    transform: translateY(-50%); /* Adjust for exact vertical centering */
+    top:57px
+}
+
+.user-icon {
+    width: 47px;  /* Adjust size as needed */
+    height: 47px;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.user-icon:hover {
+    opacity: 1;
+}
+
+/* Loader */
+.loader-container {
+    text-align: center;
+}
+.loader {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid var(--text-primary);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: auto;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Results Section */
+.results-section {
+    width: 100%;
+    background-color: var(--secondary-bg);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.results-section h2 {
+    color: var(--text-primary);
+    text-align: center;
+    margin-top: 0;
+}
+
+.results-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.result-image-wrapper img {
+    width: 100%;
+    border-radius: var(--border-radius);
+    border: 2px solid var(--accent-color);
+}
+
+.result-details-wrapper h3, .result-image-wrapper h3 {
+    margin-top: 0;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+}
+
+#defect-list {
+    list-style-type: none;
+    padding: 0;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+#defect-list li {
+    background-color: var(--card-bg);
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 5px solid var(--text-primary);
+}
+
+.defect-class {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.defect-confidence {
+    color: var(--accent-color);
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
+}
+
+.error-message {
+    background-color: var(--error-color);
+    color: white;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    width: 100%;
+    text-align: center;
+}
+
+.dashboard-btn {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.dashboard-btn:hover {
+    background-color: #0056b3;
+}
+
+.history-btn {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.history-btn:hover {
+    background-color: #0056b3;
+}
+
+footer {
+    margin-top: auto;
+    padding: 20px;
+    text-align: center;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .results-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* --------------------------
+   Feedback button (no CSS variables)
+   -------------------------- */
+.feedback-btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;               /* pill */
+  background: linear-gradient(90deg, #2563eb, #1e40af);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(37,99,235,0.18);
+  transition: transform 180ms cubic-bezier(.2,.9,.2,1), box-shadow 180ms cubic-bezier(.2,.9,.2,1), opacity 180ms cubic-bezier(.2,.9,.2,1);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.feedback-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 18px 30px rgba(37,99,235,0.20);
+}
+
+.feedback-btn:active {
+  transform: translateY(0) scale(0.995);
+}
+
+.feedback-btn:focus {
+  outline: 3px solid rgba(37,99,235,0.18);
+  outline-offset: 4px;
+}
+
+/* small variant */
+.feedback-btn.small { padding: 6px 12px; font-size:13px; }
+
+/* --------------------------
+   Modal backdrop & centering
+   -------------------------- */
+.modal {
+  position: fixed;
+  inset: 0;                           /* top:0;right:0;bottom:0;left:0; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2,6,23,0.56);      /* soft dark backdrop */
+  z-index: 1100;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+/* When shown, remove hidden class and this rule makes it visible */
+.modal:not(.hidden){
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  position: relative;       /* utile si close icon est positionné absolu */
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 18px;            /* un peu moins si tu veux plus d'espace pour le textarea */
+  box-shadow: 0 12px 30px rgba(16,24,40,0.25);
+  box-sizing: border-box;   /* IMPORTANT: include padding/border in width calculations */
+}
+
+/* --- textarea: prevent overflow of the modal --- */
+#feedback-text {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;   /* include padding + border in the element width */
+  min-height: 100px;
+  max-height: 40vh;         /* limite la hauteur et ajoute scroll si besoin */
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(15,23,36,0.06);
+  resize: vertical;         /* autorise uniquement la redimension verticale */
+  font-size: 14px;
+  color: #0f1724;
+  background: #ffffff;
+  overflow: auto;           /* crée un scrollbar si contenu trop grand */
+  line-height: 1.4;
+}
+
+/* petite amélioration pour que le close n'empiète pas sur le textarea */
+.close {
+  z-index: 5;               /* s'assure que la croix soit au-dessus */
+}
+
+/* responsive: réduire padding pour petits écrans */
+@media (max-width: 520px) {
+  .modal-content { padding: 12px; max-width: 94%; }
+  #feedback-text { max-height: 48vh; min-height: 90px; }
+}
+
+/* Submit button inside modal */
+.submit-feedback-btn {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #06b6d4, #0ea5a4);
+  color: #04323b;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(.2,.9,.2,1), box-shadow 180ms cubic-bezier(.2,.9,.2,1);
+}
+.submit-feedback-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(6,182,212,0.12); }
+
+/* small helper text */
+.modal .help {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* --------------------------
+   Responsive
+   -------------------------- */
+@media (max-width: 520px) {
+  .modal-content { padding: 16px; max-width: 94%; }
+  .feedback-btn { padding: 9px 14px; font-size: 13px; }
+}
+ 
+/* --------------------------
+   Optional: subtle focus ring for accessibility
+   -------------------------- */
+:focus { outline-offset: 4px; }
+
+#feedback-popup h3 {
+    color: #0f1724 !important; /* gris très foncé, priorité maximale */
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+#feedback-modal h3 {
+  color: #04323b !important;   /* texte bien foncé */
+  font-weight: 600;            /* un peu plus gras */
+  opacity: 1 !important;       /* forcer opacité si un parent la diminue */
+  margin-bottom: 10px;
+}

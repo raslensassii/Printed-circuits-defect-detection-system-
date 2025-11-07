@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prediction History</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="dashboard-header">
+    <h1> PCB Defect Prediction History</h1>
+    <p>Table of recent predictions with details</p>
+    <a href="index.html" class="dashboard-icon-link">
+      <img src="images/home.png" alt="Home" class="dashboard-icon" />
+    </a>
+  </div>
+
+  <div class="dashboard-container">
+    <!-- Only the data table section -->
+    <div class="data-table">
+      <div class="table-title">Recent Predictions</div>
+      <table id="predictionsTable">
+        <thead>
+          <tr>
+            <th>Image ID</th>
+            <th>Date</th>
+            <th>Defect Count</th>
+            <th>Defect Types</th>
+            <th>Avg Confidence</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- Table rows will be populated by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <div id="errorContainer" style="display: none;">
+      <div class="error-message">
+        <h3>⚠️ Error Loading Data</h3>
+        <p id="errorMessage"></p>
+        <button class="refresh-btn" onclick="loadHistoryData()">🔄 Retry</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>AI Defect Detection System &copy; 2025</p>
+  </footer>
+
+  <script src="history.js"></script>
+</body>
+</html>

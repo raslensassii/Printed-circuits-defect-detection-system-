@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCB Defect Analysis Dashboard</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dashboard-header">
+    <h1> PCB Defect Analysis Dashboard</h1>
+    <p>Comprehensive analysis of historical PCB defect detection data</p>
+    <a href="index.html" class="dashboard-icon-link">
+        <img src="images/home.png" alt="Dashboard" class="dashboard-icon">
+    </a>
+  </div>
+
+  <div class="dashboard-container">
+    <div class="loading-container" id="loadingContainer">
+      <div class="spinner"></div>
+      <span>Loading prediction data...</span>
+    </div>
+
+    <div id="dashboardContent" style="display: none;">
+      <!-- Filter Controls -->
+      <div class="filter-controls">
+        <div class="filter-group">
+          <label class="filter-label">Date From</label>
+          <input type="date" id="dateFrom" class="filter-input">
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Date To</label>
+          <input type="date" id="dateTo" class="filter-input">
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Defect Type</label>
+          <select id="defectFilter" class="filter-input">
+            <option value="">All Defect Types</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Min Confidence</label>
+          <input type="range" id="confidenceFilter" class="filter-input" min="0" max="1" step="0.1" value="0">
+        </div>
+        <button class="refresh-btn" onclick="applyFilters()">🔄 Apply Filters</button>
+      </div>
+
+      <!-- Statistics Cards -->
+      <div class="stats-grid" id="statsGrid">
+        <!-- Stats will be populated by JavaScript -->
+      </div>
+
+      <!-- Charts -->
+      <div class="charts-grid">
+        <div class="chart-container">
+          <div class="chart-title">Defects by Type</div>
+          <div class="chart-canvas">
+            <canvas id="defectTypeChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-title">Defects Over Time</div>
+          <div class="chart-canvas">
+            <canvas id="timeSeriesChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-title">Confidence Distribution</div>
+          <div class="chart-canvas">
+            <canvas id="confidenceChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-title">Daily Detection Rate</div>
+          <div class="chart-canvas">
+            <canvas id="dailyRateChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-container large-chart">
+          <div class="chart-title">Defect Confidence vs Count Analysis</div>
+          <div class="chart-canvas">
+            <canvas id="scatterChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Table -->
+      <div class="data-table">
+        <div class="table-title">Recent Predictions</div>
+        <table id="predictionsTable">
+          <thead>
+            <tr>
+              <th>Image ID</th>
+              <th>Date</th>
+              <th>Defect Count</th>
+              <th>Defect Types</th>
+              <th>Avg Confidence</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Table rows will be populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="errorContainer" style="display: none;">
+      <div class="error-message">
+        <h3>⚠️ Error Loading Data</h3>
+        <p id="errorMessage"></p>
+        <button class="refresh-btn" onclick="loadDashboardData()">🔄 Retry</button>
+      </div>
+    </div>
+  </div>
+    <footer>
+        <p>AI Defect Detection System &copy; 2025</p>
+    </footer>
+
+  <script src="dashboard.js"></script>
+</body>
+
+</html>

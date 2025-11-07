@@ -1,0 +1,3 @@
+to run python: uvicorn main:app --reload
+
+mongodb+srv://raslen:uusedtocallmeonmy@cluster0.ujm9ujm.mongodb.net/

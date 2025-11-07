@@ -1,0 +1,105 @@
+    .data-table {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      overflow-x: auto;
+    }
+
+        table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ecf0f1;
+    }
+
+    th {
+      background: #f8f9fa;
+      font-weight: 600;
+      color: #2c3e50;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 0.8rem;
+    }
+
+    tr:hover {
+      background: #f8f9fa;
+    }
+
+    .defect-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .defect-short {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .defect-open {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .defect-missing {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .confidence-bar {
+      width: 100px;
+      height: 8px;
+      background: #ecf0f1;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .confidence-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #e74c3c, #f39c12, #27ae60);
+      border-radius: 4px;
+    }
+    footer {
+    margin-top: auto;
+    padding: 20px;
+    text-align: center;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+    .error-message {
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      margin: 20px 0;
+      border: 1px solid #fecaca;
+    }
+
+    .confidence-bar {
+  width: 100px;
+  height: 8px;
+  background: #ecf0f1;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.confidence-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #e74c3c, #f39c12, #27ae60);
+  border-radius: 4px;
+}
